@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RisingVote — Rising School Smart Voting & Polling Portal</title>
+<!-- Fonts load online when available; clean system fallbacks keep it fully offline-ready -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Live ballot ticker ===== -->
+<div class="ticker"><span class="ticker-tag"><i class="dot"></i>LIVE</span><div class="ticker-wrap"><div class="ticker-text" id="tickerText"></div></div></div>
+
+<!-- ===== Sticky navbar ===== -->
+<header class="navbar" id="navbar">
+  <a class="brand" href="#active">
+    <svg class="emblem" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="5" y="22" width="38" height="21" rx="6" fill="#1D4ED8"/>
+      <rect x="15" y="27" width="18" height="4" rx="2" fill="#0F172A" opacity=".35"/>
+      <rect x="14" y="4" width="20" height="22" rx="3" fill="#fff" stroke="#0F172A" stroke-width="2"/>
+      <path d="M19 14l4 4 7-8" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div><b>RISINGVOTE</b><small>Rising School Digital Ballot System</small></div>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#active">Active Polls</a>
+    <a href="#results">Live Results</a>
+    <a href="#how">How Voting Works</a>
+    <a href="#admin">Admin Portal</a>
+  </nav>
+  <div class="nav-right" id="navRight">
+    <button class="voter-pill" id="voterPill" title="Change voter"></button>
+    <a href="#admin" class="btn dark sm" id="adminBtn">Admin Login</a>
+  </div>
+</header>
+
+<main>
+<!-- ===== VIEW 1: ACTIVE POLLS ===== -->
+<section class="view active" id="view-active">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Class 10 Science Exhibition</span>
+      <h1>Fair, Fast &amp; Transparent School Voting.</h1>
+      <p>Cast your vote for Proctor, Head Proctor, Teachers, Vacations, and School Trips with instant live tallies.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="metrics" id="metrics"></div>
+    <div class="toolbar card">
+      <div class="pills" id="filterPills"></div>
+      <input type="search" id="search" placeholder="Search polls by keyword...">
+    </div>
+    <div class="poll-grid" id="pollGrid"></div>
+  </div>
+</section>
+
+<!-- ===== VIEW 2: LIVE RESULTS ===== -->
+<section class="view" id="view-results"><div class="wrap">
+  <h1 class="page-title">Live Results &amp; Leaderboard</h1>
+  <div class="pills" id="resPills"></div>
+  <div id="overview"></div>
+  <div class="res-grid" id="resGrid"></div>
+</div></section>
+
+<!-- ===== VIEW 3: HOW VOTING WORKS ===== -->
+<section class="view" id="view-how"><div class="wrap">
+  <h1 class="page-title">How Voting Works</h1>
+  <div class="steps">
+    <div class="card step"><span>1</span><h3>Choose Poll</h3><p>Open the Active Polls page and pick an election or poll that is open.</p></div>
+    <div class="card step"><span>2</span><h3>Enter Voter Details</h3><p>Give your name, role and roll / staff ID. This is your voter pass.</p></div>
+    <div class="card step"><span>3</span><h3>Submit Ballot</h3><p>Select one option and press Cast Vote. You get a receipt ID instantly.</p></div>
+    <div class="card step"><span>4</span><h3>Watch Live Tally</h3><p>Bars and percentages update straight away on both the poll and results pages.</p></div>
+  </div>
+  <h2 class="sec-title">Fair-Voting Rules</h2>
+  <div class="card"><ul class="rules">
+    <li><b>One voter, one vote per poll.</b> You can still vote in every other open poll.</li>
+    <li><b>Use your own ID.</b> Student roll number or staff ID is required for every ballot.</li>
+    <li><b>Votes are final.</b> A recorded ballot cannot be changed or removed by voters.</li>
+    <li><b>Closed polls</b> do not accept votes, but their final results stay visible.</li>
+    <li><b>Be respectful.</b> Teacher polls celebrate good teaching — keep it kind and fair.</li>
+  </ul></div>
+  <h2 class="sec-title">Frequently Asked Questions</h2>
+  <div class="faq">
+    <details class="card"><summary>Can I vote twice in the same poll?</summary><p>No. The ballot engine remembers your voter ID for each poll, so a second vote in the same poll is blocked.</p></details>
+    <details class="card"><summary>Can I vote in more than one poll?</summary><p>Yes. Vote once in Head Proctor, once in Wing Proctor, once in the Teacher poll, and so on.</p></details>
+    <details class="card"><summary>Where is my data stored?</summary><p>Everything stays in your own browser using localStorage. Nothing is sent over the internet.</p></details>
+    <details class="card"><summary>How can a judge test a second voter?</summary><p>Click the voter pill in the top bar and choose a demo voter or enter a new ID, then vote again.</p></details>
+    <details class="card"><summary>Who manages the polls?</summary><p>The Election Commissioner uses the password-protected Admin Portal to create, open, close or delete polls.</p></details>
+  </div>
+</div></section>
+
+<!-- ===== VIEW 4: ADMIN PORTAL ===== -->
+<section class="view" id="view-admin"><div class="wrap">
+  <div id="loginView">
+    <form class="card login" id="loginForm">
+      <h2>Election Commissioner Login</h2>
+      <p class="muted">Sign in to create and manage polls.</p>
+      <label>Username</label><input id="lUser" autocomplete="username">
+      <label>Password</label><input id="lPass" type="password" autocomplete="current-password">
+      <div class="error" id="lErr"></div>
+      <button class="btn primary full" type="submit">Login</button>
+      <div class="hint">Demo credentials: <code>admin</code> / <code>vote123</code></div>
+    </form>
+  </div>
+  <div id="adminView" hidden>
+    <div class="admin-head"><div><h1>Election Admin Panel</h1><p>Create polls, open or close ballots, and reset demo data.</p></div><button class="btn danger-o" id="logoutBtn">Logout</button></div>
+    <div class="admin-grid">
+      <div class="card">
+        <h3>Create New Poll / Election</h3>
+        <form id="pollForm">
+          <label>Category</label>
+          <select id="pCat"><option value="proctor">Proctor &amp; Head Proctor</option><option value="teachers">Teachers</option><option value="vacations">Vacations</option><option value="trips">School Trips</option><option value="custom">Custom</option></select>
+          <label>Poll Title</label><input id="pTitle" required placeholder="e.g. Best Sports Teacher">
+          <label>Description</label><textarea id="pDesc" rows="2" required placeholder="What is this vote about?"></textarea>
+          <label>Options (2 to 6)</label>
+          <div id="optRows"></div>
+          <button type="button" class="btn ghost sm" id="addOpt">+ Add Option</button>
+          <button class="btn primary full" type="submit">Publish Poll</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Manage Polls</h3>
+        <div id="adminPolls"></div>
+        <div class="reset-box">
+          <h3>Demo Controls</h3>
+          <p class="muted">Use these between judge demos.</p>
+          <div class="btn-row"><button class="btn ghost" id="resetVotes">Reset Demo Votes</button><button class="btn danger" id="restoreBtn">Restore Default Polls</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="foot-grid">
+    <div><h4>RisingVote</h4><p>Digital ballot system of Rising School.</p><span class="badge-dark">Class 10 Science Exhibition</span></div>
+    <div><h4>Quick Links</h4><a href="#active">Active Polls</a><a href="#results">Live Results</a><a href="#how">How Voting Works</a><a href="#admin">Admin Portal</a></div>
+    <div><h4>System Status</h4><p class="mono" id="footStatus"></p></div>
+  </div>
+  <div class="copy">&copy; <span id="yr"></span> Rising School. All rights reserved.</div>
+</footer>
+
+<!-- ===== Voter pass modal ===== -->
+<div class="modal" id="voterModal" hidden>
+  <form class="modal-box" id="voterForm">
+    <h3>Voter Pass</h3>
+    <p class="muted">Enter your details to cast ballots. One vote per poll for each voter ID.</p>
+    <label>Quick demo voter (for testing)</label>
+    <div class="inline"><select id="vDemo"></select><button type="button" class="btn ghost sm" id="vRandom">Random</button></div>
+    <label>Voter Name</label><input id="vName" required placeholder="e.g. Ali Raza">
+    <label>Role</label>
+    <select id="vRole"><option>Student — Class 9</option><option>Student — Class 10</option><option>Teacher / Faculty</option><option>Staff</option></select>
+    <label>Roll / Staff ID</label><input id="vId" required placeholder="e.g. S-1001">
+    <div class="btn-row"><button class="btn primary" type="submit">Save Voter Pass</button><button class="btn ghost" type="button" id="vCancel">Cancel</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
